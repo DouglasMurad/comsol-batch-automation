@@ -1,0 +1,30 @@
+digraph queue {
+  graph [bgcolor="#F7FAFC", pad=0.22, nodesep=0.31, ranksep=0.40, fontname="DejaVu Sans", labelloc=t, label="COMSOL batch automation workflow", fontsize=22, fontcolor="#172C43"];
+  node [shape=box, style="rounded,filled", fillcolor="#FFFFFF", color="#CBD5E1", penwidth=1.4, fontname="DejaVu Sans", fontsize=12, fontcolor="#172C43", margin="0.18,0.14"];
+  edge [color="#64748B", penwidth=1.4, fontname="DejaVu Sans", fontsize=10, fontcolor="#475569", arrowsize=.7];
+  input [label="CSV queue + blank models", fillcolor="#E8F0FD", color="#86B0E5"];
+  check [label="Preflight\nValidate inputs, lock and disk capacity"];
+  handoff [label="Optional upstream handoff\nVerify all upstream cases"];
+  state [label="Check case state\nInput hash, success record and output size", fillcolor="#E8F0FD", color="#86B0E5"];
+  stop1 [label="Invalid or unverified\nStop; inspect evidence", fillcolor="#FCE7E7", color="#D98A8A"];
+  skip [label="Complete or staged\nSkip or restore verified result", fillcolor="#E2F5E9", color="#82C4A0"];
+  run [label="Ready\nRun batch solver; monitor progress and ETA", fillcolor="#DDEBFC", color="#80AAF0"];
+  result [label="Check exit, log and staged output", fillcolor="#E8F0FD", color="#86B0E5"];
+  retry [label="Licence interruption\nWait, then retry same case\nStop if retry window expires", fillcolor="#FFF3D5", color="#DCAF5C"];
+  stop2 [label="Other failure\nStop; preserve staged result and log", fillcolor="#FCE7E7", color="#D98A8A"];
+  promote [label="Success\nWrite success record and promote result", fillcolor="#E2F5E9", color="#82C4A0"];
+  next1 [label="Continue to next case\nor finish queue", fillcolor="#E2F5E9", color="#82C4A0"];
+  next2 [label="Continue to next case\nor finish queue", fillcolor="#E2F5E9", color="#82C4A0"];
+  input -> check -> handoff -> state;
+  state -> skip;
+  state -> run;
+  state -> stop1;
+  skip -> next1;
+  run -> result;
+  result -> retry;
+  result -> promote;
+  result -> stop2;
+  promote -> next2;
+  {rank=same; skip; run; stop1;}
+  {rank=same; retry; promote; stop2;}
+}

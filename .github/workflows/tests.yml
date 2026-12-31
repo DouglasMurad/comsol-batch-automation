@@ -1,0 +1,12 @@
+name: Synthetic queue tests
+on:
+  push:
+  pull_request:
+jobs:
+  tests:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run Windows PowerShell tests
+        shell: powershell
+        run: ./tests/Test-Queue.ps1

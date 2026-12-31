@@ -1,0 +1,3 @@
+CaseId,Input,ExpectedPoints
+demo_a,models/blank/demo_a.mph,8
+demo_b,models/blank/demo_b.mph,8
