@@ -2,7 +2,7 @@
 
 **A Windows PowerShell toolkit for sequential COMSOL simulations, live progress monitoring and automatic restart with completion verification.**
 
-PowerShell 5.1 · Version 0.1.0 · Windows synthetic tests: 16 passed
+PowerShell 5.1 · Version 0.1.0 · Windows synthetic tests: 16 passed · [GitHub Actions](https://github.com/DouglasMurad/comsol-batch-automation/actions)
 
 Developed by **Douglas Murad** to manage long computational workloads. The toolkit is a generalised version of a research automation workflow, with no research models or datasets included.
 
@@ -60,7 +60,7 @@ The demo creates temporary text fixtures with an .mph extension, not real COMSOL
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File tests/Test-Queue.ps1
 ~~~
 
-The suite creates and removes its own temporary fixtures. The [test report](docs/test-report.md) records the Windows test result. A GitHub Actions Windows workflow is included for future continuous integration runs.
+The suite creates and removes its own temporary fixtures. The [test report](docs/test-report.md) records the Windows test result. The [Windows GitHub Actions workflow](https://github.com/DouglasMurad/comsol-batch-automation/actions/workflows/tests.yml) also passed on the initial commit.
 
 ## Using real COMSOL models
 
@@ -134,4 +134,4 @@ docs/             Operating guide, test report and figures
 
 Douglas Murad. Independent computational workflow automation project.
 
-This preparation copy contains no research models, proprietary solver binaries, licences, unpublished simulation data or machine-specific configuration. Public release and an open-source licence are subject to ownership and release clearance. COMSOL is a trademark of its respective owner. This is not an official COMSOL product.
+This repository contains no research models, proprietary solver binaries, licence credentials, unpublished simulation data or machine-specific configuration. The generalised code is provided for portfolio review. No open-source licence has been granted; contact the author regarding reuse. COMSOL is a trademark of its respective owner. This is not an official COMSOL product.

@@ -26,4 +26,4 @@ The checks were run on Windows against the generalised queue engine. No real COM
 | Reject duplicate case IDs | Pass |
 | Count distinct sweep values for progress | Pass |
 
-The included GitHub Actions workflow has not yet run on GitHub. A real COMSOL smoke test remains pending. The rendered demonstration images use actual synthetic console lines with paths and unrelated warnings omitted; they are not raw desktop screenshots.
+The [initial GitHub Actions workflow](https://github.com/DouglasMurad/comsol-batch-automation/actions/workflows/tests.yml) completed successfully on the Windows runner. A real COMSOL smoke test remains pending. The rendered demonstration images use actual synthetic console lines with paths and unrelated warnings omitted; they are not raw desktop screenshots.
